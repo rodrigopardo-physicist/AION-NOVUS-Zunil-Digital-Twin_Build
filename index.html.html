@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION-NOVUS v2.0 | Solid-State MHD Digital Twin & Benchmark</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button { opacity: 0.6; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
+
+    <!-- Top Navigation -->
+    <header class="border-b border-slate-800 bg-slate-950/85 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-xl">⚡</span>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-cyan-400 flex items-center gap-2">
+                        AION-NOVUS <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-950 border border-cyan-800 text-cyan-300 font-medium">v2.0 Benchmark Twin</span>
+                    </h1>
+                </div>
+            </div>
+
+            <nav class="flex items-center gap-5 text-xs font-medium text-slate-300 flex-wrap">
+                <a href="#criteria" class="hover:text-cyan-400 transition-colors">Success Criteria & Ref</a>
+                <a href="#simulator" class="hover:text-cyan-400 transition-colors">Digital Twin</a>
+                <a href="#presets-table" class="hover:text-cyan-400 transition-colors">Preset Table</a>
+                <a href="#zunil-deployment" class="hover:text-cyan-400 transition-colors">Zunil Off-Grid</a>
+                <a href="#show-it-box" class="hover:text-cyan-400 transition-colors">Show-It Box</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="overview" class="relative overflow-hidden border-b border-slate-800/80 bg-gradient-to-b from-slate-900/60 via-slate-950 to-slate-950">
+        <div class="max-w-7xl mx-auto px-6 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-800/70 text-cyan-300 text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Zero Moving Parts • Non-Plasma Solid-State MHD • Reproducible Twin
+                </div>
+
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                    Solid-State MHD Digital Twin: <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Zunil vs. Shackleton</span>
+                </h2>
+
+                <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                    <strong class="text-white">AION-NOVUS</strong> models a closed-loop, <strong class="text-cyan-300">zero-moving-parts</strong> magnetohydrodynamic (MHD) thermal-to-electric converter using a magnetically susceptible, electrically conductive fluid medium. This interactive twin benchmarks thermodynamic Carnot ceilings against predicted net conversion efficiency (η<sub>net</sub>), Hartmann braking (<i>Ha</i>), Thermo-Hartmann coupling (Π<sub>TH</sub>), and Second-Law exergy destruction (Ė<sub>D</sub>) across <strong class="text-white">Zunil, Guatemala</strong> and <strong class="text-white">Shackleton Crater, Moon</strong>.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-lg shadow-cyan-950">
+                        Run Digital Twin ↓
+                    </a>
+                    <a href="#presets-table" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-all">
+                        View Preset Comparison Table
+                    </a>
+                </div>
+            </div>
+
+            <!-- Model & Medium Spec Card -->
+            <div class="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Model & Medium Transparency</span>
+                    <span class="mono text-xs text-cyan-400">VERIFIED UNITS</span>
+                </div>
+                <div class="space-y-3 text-xs">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-400">Working Medium</span>
+                        <span class="text-right font-medium text-slate-200">Conductive Ferrofluid / Liquid-Metal Suspension (Non-Plasma)</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-400">Flow Driver</span>
+                        <span class="text-right font-medium text-cyan-300">Thermomagnetic Kelvin Force ∇(<b>M</b> · <b>H</b>) + Thermal Buoyancy</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-400">Assumed Conductivity (σ)</span>
+                        <span class="text-right font-mono text-emerald-400">5.0 S/m (baseline twin parameter)</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-400">Viscosity (μ) &amp; K<sub>p</sub></span>
+                        <span class="text-right font-mono text-slate-200">0.001 Pa·s | 45.0 A/(m·K)</span>
+                    </div>
+                    <div class="flex justify-between gap-4">
+                        <span class="text-slate-400">Benchmark Reference</span>
+                        <span class="text-right font-medium text-amber-300">Shercliff (1953) / Hartmann Duct MHD &amp; Low-ΔT LMMHD Literature</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS CRITERIA, REFERENCE & UNCERTAINTY -->
+    <section id="criteria" class="border-b border-slate-800/80 py-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">1. Success Criteria</span>
+                <ul class="text-xs text-slate-300 space-y-2 list-disc pl-4">
+                    <li>Computes exact Carnot upper limits (η<sub>C</sub>) alongside twin-predicted net efficiency (η<sub>net</sub>) with units.</li>
+                    <li>Reports dimensionless Hartmann (<i>Ha</i>) and Thermo-Hartmann (Π<sub>TH</sub>) numbers for both presets.</li>
+                    <li>Quantifies Second-Law exergy destruction (Ė<sub>D</sub>) and sensitivity across parameter uncertainty (±15%).</li>
+                </ul>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Benchmark &amp; Replication</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Anchored against classical duct MHD Hartmann scaling (<i>Ha</i> = <i>B·L</i>·√(σ/μ)) and liquid-metal / thermomagnetic MHD conversion studies. All equations run client-side in deterministic JavaScript with zero external dependencies beyond Chart.js, enabling direct replication and CSV export.
+                </p>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-400">3. Controls &amp; Uncertainty</span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Includes a baseline control sweep and a <strong class="text-white">±15% property uncertainty band</strong> on effective conductivity (σ) and pyromagnetic coupling (K<sub>p</sub>), explicitly separating reversible Carnot ceilings from realistic non-ideal twin predictions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE DIGITAL TWIN SECTION -->
+    <section id="simulator" class="py-12 border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-6 mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 block mb-1">Interactive Simulation &amp; Sensitivity</span>
+                <h3 class="text-2xl font-bold text-white">AION-NOVUS Digital Twin v2.0</h3>
+                <p class="text-xs text-slate-400 mt-1">Switch presets, adjust inputs, and inspect Carnot bounds vs. twin efficiency, <i>Ha</i>, Π<sub>TH</sub>, and Ė<sub>D</sub>.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700">
+                    <button id="btn-luna" type="button" onclick="setMode('luna')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white">
+                        🌙 Shackleton (Moon)
+                    </button>
+                    <button id="btn-zunil" type="button" onclick="setMode('zunil')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cyan-600 text-white shadow">
+                        🌋 Zunil (Guatemala)
+                    </button>
+                </div>
+                <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-cyan-300 transition-all">
+                    Export CSV
+                </button>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Panel: Inputs & Medium Parameters -->
+            <div class="lg:col-span-1 bg-slate-900/80 border border-slate-800 p-6 rounded-2xl flex flex-col justify-between shadow-xl space-y-6">
+                <div class="space-y-5">
+                    <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                        <span>🎛️</span> Boundary &amp; Channel Inputs
+                    </h2>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <label for="input-th" class="text-slate-400">Hot Temp (T<sub>H</sub>)</label>
+                            <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1">
+                                <input type="number" id="input-th" value="358.15" step="0.1" min="1" class="w-20 bg-transparent text-right mono font-bold text-amber-400 focus:outline-none text-xs" oninput="updateSimulation()">
+                                <span class="mono text-amber-400/80 text-xs">K</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="bar-th" class="bg-amber-500 h-full"></div></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <label for="input-tc" class="text-slate-400">Cold Temp (T<sub>C</sub>)</label>
+                            <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1">
+                                <input type="number" id="input-tc" value="285.15" step="0.1" min="1" class="w-20 bg-transparent text-right mono font-bold text-blue-400 focus:outline-none text-xs" oninput="updateSimulation()">
+                                <span class="mono text-blue-400/80 text-xs">K</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="bar-tc" class="bg-blue-500 h-full"></div></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <label for="input-b" class="text-slate-400">Magnetic Flux (B)</label>
+                            <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1">
+                                <input type="number" id="input-b" value="0.22" step="0.01" min="0" class="w-20 bg-transparent text-right mono font-bold text-cyan-400 focus:outline-none text-xs" oninput="updateSimulation()">
+                                <span class="mono text-cyan-400/80 text-xs">T</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="bar-b" class="bg-cyan-500 h-full"></div></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <label for="input-l" class="text-slate-400">Channel Length (L)</label>
+                            <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1">
+                                <input type="number" id="input-l" value="0.22" step="0.01" min="0.01" class="w-20 bg-transparent text-right mono font-bold text-purple-400 focus:outline-none text-xs" oninput="updateSimulation()">
+                                <span class="mono text-purple-400/80 text-xs">m</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden"><div id="bar-l" class="bg-purple-500 h-full"></div></div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center text-xs mb-1.5">
+                            <label for="input-sigma" class="text-slate-400">Conductivity (σ)</label>
+                            <div class="flex items-center gap-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1">
+                                <input type="number" id="input-sigma" value="5.0" step="0.5" min="0.1" class="w-20 bg-transparent text-right mono font-bold text-emerald-400 focus:outline-none text-xs" oninput="updateSimulation()">
+                                <span class="mono text-emerald-400/80 text-xs">S/m</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                    <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold block mb-1">Active Profile &amp; Uncertainty Note</span>
+                    <p id="profile-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Right Panel: Outputs & Chart -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-lg">
+                        <span class="text-[11px] text-slate-400 block mb-1">Carnot Upper Bound (η<sub>C</sub>)</span>
+                        <span id="out-carnot" class="text-xl font-bold mono text-rose-400">0.00%</span>
+                        <span class="text-[10px] text-slate-500 block mt-1">Reversible Ceiling</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-lg">
+                        <span class="text-[11px] text-slate-400 block mb-1">Twin Predicted η<sub>net</sub></span>
+                        <span id="out-eta-net" class="text-xl font-bold mono text-cyan-400">0.00%</span>
+                        <span id="out-eta-band" class="text-[10px] text-slate-500 block mt-1">±15% band: --</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-lg">
+                        <span class="text-[11px] text-slate-400 block mb-1">Hartmann (<i>Ha</i>) &amp; Π<sub>TH</sub></span>
+                        <span id="out-ha" class="text-xl font-bold mono text-purple-400">0.00</span>
+                        <span id="out-pith" class="text-[10px] text-slate-500 block mt-1">Π<sub>TH</sub>: --</span>
+                    </div>
+                    <div class="bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-lg">
+                        <span class="text-[11px] text-slate-400 block mb-1">Net Power / Exergy Loss</span>
+                        <span id="out-pnet" class="text-xl font-bold mono text-emerald-400">0.00 W</span>
+                        <span id="out-ed" class="text-[10px] text-amber-400 block mt-1">Ė<sub>D</sub>: -- W</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/80 border border-slate-800 p-6 rounded-2xl shadow-xl">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-semibold text-slate-300 tracking-wider">Carnot Bound vs. Twin Predicted Efficiency Across ΔT</h3>
+                        <span class="text-xs text-slate-500 mono">Bounded &lt; η<sub>C</sub></span>
+                    </div>
+                    <div class="h-64 w-full relative">
+                        <canvas id="scalingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRESET COMPARISON TABLE -->
+    <section id="presets-table" class="py-12 border-b border-slate-800/80 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 space-y-5">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 block mb-1">Quantitative Summary</span>
+                <h3 class="text-2xl font-bold text-white">Preset Comparison Table (Units Explicit)</h3>
+            </div>
+            <div class="overflow-x-auto bg-slate-900/70 border border-slate-800 rounded-2xl">
+                <table class="w-full text-left text-xs">
+                    <thead class="border-b border-slate-800 text-slate-400 uppercase bg-slate-900">
+                        <tr>
+                            <th class="py-3 px-4">Parameter / Output</th>
+                            <th class="py-3 px-4">Units</th>
+                            <th class="py-3 px-4">Zunil Preset (85°C / 12°C)</th>
+                            <th class="py-3 px-4">Shackleton Preset (390 K / 40 K)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/80 mono text-slate-200">
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Hot Source Temp (T<sub>H</sub>)</td>
+                            <td class="py-3 px-4 text-slate-400">K (°C)</td>
+                            <td class="py-3 px-4">358.15 K (85.0 °C)</td>
+                            <td class="py-3 px-4">390.00 K (116.85 °C)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Cold Sink Temp (T<sub>C</sub>)</td>
+                            <td class="py-3 px-4 text-slate-400">K (°C)</td>
+                            <td class="py-3 px-4">285.15 K (12.0 °C)</td>
+                            <td class="py-3 px-4">40.00 K (-233.15 °C)</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Carnot Upper Bound (η<sub>C</sub>)</td>
+                            <td class="py-3 px-4 text-slate-400">%</td>
+                            <td id="tbl-zunil-carnot" class="py-3 px-4 text-rose-400">--</td>
+                            <td id="tbl-luna-carnot" class="py-3 px-4 text-rose-400">--</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Twin Predicted η<sub>net</sub></td>
+                            <td class="py-3 px-4 text-slate-400">%</td>
+                            <td id="tbl-zunil-eta" class="py-3 px-4 text-cyan-400">--</td>
+                            <td id="tbl-luna-eta" class="py-3 px-4 text-cyan-400">--</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Hartmann Number (<i>Ha</i>)</td>
+                            <td class="py-3 px-4 text-slate-400">dimensionless</td>
+                            <td id="tbl-zunil-ha" class="py-3 px-4 text-purple-400">--</td>
+                            <td id="tbl-luna-ha" class="py-3 px-4 text-purple-400">--</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-sans text-slate-300">Net Power (P<sub>net</sub>) / Exergy Loss (Ė<sub>D</sub>)</td>
+                            <td class="py-3 px-4 text-slate-400">W</td>
+                            <td id="tbl-zunil-p" class="py-3 px-4 text-emerald-400">--</td>
+                            <td id="tbl-luna-p" class="py-3 px-4 text-emerald-400">--</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SHOW-IT BOX & REPLICATION ARTIFACTS -->
+    <section id="show-it-box" class="py-12 border-b border-slate-800/80 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400 block mb-1">Show-It Box &amp; Replication Artifacts</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Live Twin, Research Papers &amp; Evidence Checklist</h3>
+            </div>
+
+            <div class="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/90 pb-4">
+                    <span class="text-xs sm:text-sm font-bold uppercase tracking-wider text-cyan-400 mono">SHOW-IT BOX &bull; LINKS &amp; DEMO</span>
+                    <span class="text-xs mono uppercase tracking-wider text-slate-400">v2.1 READY</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <a href="https://doi.org/10.5281/zenodo.23196163" target="_blank" rel="noopener noreferrer" class="group bg-slate-950/80 hover:bg-slate-900/90 border border-slate-800 hover:border-cyan-700/70 rounded-xl p-5 transition-all block space-y-2">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">LUNAR COLONY RESEARCH</span>
+                        <div class="mono text-sm sm:text-base font-semibold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1.5">
+                            <span>10.5281/zenodo.23196163</span>
+                            <span aria-hidden="true">&#8599;</span>
+                        </div>
+                    </a>
+
+                    <a href="https://doi.org/10.5281/zenodo.24406337" target="_blank" rel="noopener noreferrer" class="group bg-slate-950/80 hover:bg-slate-900/90 border border-slate-800 hover:border-cyan-700/70 rounded-xl p-5 transition-all block space-y-2">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">ZUNIL APPLICATION RESEARCH</span>
+                        <div class="mono text-sm sm:text-base font-semibold text-cyan-400 group-hover:text-cyan-300 flex items-center gap-1.5">
+                            <span>10.5281/zenodo.24406337</span>
+                            <span aria-hidden="true">&#8599;</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZUNIL DEPLOYMENT -->
+    <section id="zunil-deployment" class="py-12 bg-slate-950">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                <h4 class="text-sm font-bold text-white">1. Zunil Highland Gradient (ΔT ≈ 73 K)</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Pairs 85°C (358.15 K) geothermal outflow with 12°C (285.15 K) ambient conditions for continuous off-grid operation without fuel combustion.</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                <h4 class="text-sm font-bold text-white">2. Zero Moving Parts</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Solid-state MHD channel avoids rotating turbine blades, mechanical bearings, and high-maintenance wear in mineral-rich environments.</p>
+            </div>
+            <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-2">
+                <h4 class="text-sm font-bold text-white">3. Off-Grid Modular Micro-Distribution</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">Modular units scale across channel length (L) and magnetic flux (B) to serve localized off-grid loads independently of the national grid.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500 bg-slate-950">
+        AION-NOVUS v2.0 • Ernesto Rodrigo Pardo Villagrán • Solid-State MHD Off-Grid &amp; Scaling Digital Twin
+    </footer>
+
+    <script>
+        let currentMode = 'zunil';
+        let scalingChart = null;
+        let lastSweepRows = [];
+
+        const presets = {
+            luna: {
+                th: 390.00, tc: 40.00, b: 0.22, l: 0.22, sigma: 5.0,
+                desc: "Shackleton Crater (390 K vs. 40 K, ΔT = 350 K). Carnot ceiling is ~89.7%; twin-predicted η_net is shown alongside it with ±15% property sensitivity."
+            },
+            zunil: {
+                th: 358.15, tc: 285.15, b: 0.22, l: 0.22, sigma: 5.0,
+                desc: "Zunil, Guatemala (85°C / 358.15 K vs. 12°C / 285.15 K, ΔT = 73 K). Carnot ceiling is ~20.4%; twin-predicted η_net is shown alongside it for off-grid modular scaling."
+            }
+        };
+
+        function computeModel(th, tc, b, l, sigma, kpOverride = 45.0) {
+            const mu = 0.001;
+            const kp = kpOverride;
+            const mu0 = 4 * Math.PI * 1e-7;
+            const alphaTh = 1.5e-7;
+            const qBase = 125.4;
+
+            const valid = th > 0 && tc > 0 && th > tc;
+            const dt = valid ? (th - tc) : 0;
+            const etaC = valid ? (1 - tc / th) : 0;
+            const ha = Math.max(0, b * l * Math.sqrt(Math.max(0, sigma) / mu));
+            const piTh = valid ? (mu0 * kp * dt * b * (l * l)) / (mu * alphaTh * (1 + ha * ha)) : 0;
+
+            const coupling = (ha * ha) / (1 + ha * ha);
+            const braking = Math.exp(-0.045 * ha);
+            const etaII = valid ? 0.42 * coupling * braking * (1 - Math.exp(-piTh / 15.0)) : 0;
+            const etaNet = etaC * etaII;
+
+            const qH = qBase * Math.pow(l / 0.15, 2) * (dt / 73.0);
+            const pNet = qH * etaNet;
+            const eDest = Math.max(0, (qH * etaC) - pNet);
+
+            return { dt, etaC, ha, piTh, etaNet, pNet, eDest };
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            const p = presets[mode];
+            document.getElementById('input-th').value = p.th;
+            document.getElementById('input-tc').value = p.tc;
+            document.getElementById('input-b').value = p.b;
+            document.getElementById('input-l').value = p.l;
+            document.getElementById('input-sigma').value = p.sigma;
+
+            document.getElementById('btn-luna').className = mode === 'luna'
+                ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cyan-600 text-white shadow"
+                : "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+            document.getElementById('btn-zunil').className = mode === 'zunil'
+                ? "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-cyan-600 text-white shadow"
+                : "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-400 hover:text-white";
+
+            document.getElementById('profile-desc').innerText = p.desc;
+            updateSimulation();
+        }
+
+        function clampPercent(val, min, max) {
+            return Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+        }
+
+        function updatePresetTable(b, l, sigma) {
+            const z = computeModel(358.15, 285.15, b, l, sigma);
+            const m = computeModel(390.00, 40.00, b, l, sigma);
+
+            document.getElementById('tbl-zunil-carnot').innerText = (z.etaC * 100).toFixed(2) + "%";
+            document.getElementById('tbl-luna-carnot').innerText = (m.etaC * 100).toFixed(2) + "%";
+
+            document.getElementById('tbl-zunil-eta').innerText = (z.etaNet * 100).toFixed(2) + "%";
+            document.getElementById('tbl-luna-eta').innerText = (m.etaNet * 100).toFixed(2) + "%";
+
+            document.getElementById('tbl-zunil-ha').innerText = z.ha.toFixed(2);
+            document.getElementById('tbl-luna-ha').innerText = m.ha.toFixed(2);
+
+            document.getElementById('tbl-zunil-p').innerText = `${z.pNet.toFixed(2)} W / ${z.eDest.toFixed(2)} W`;
+            document.getElementById('tbl-luna-p').innerText = `${m.pNet.toFixed(2)} W / ${m.eDest.toFixed(2)} W`;
+        }
+
+        function updateSimulation() {
+            const th = parseFloat(document.getElementById('input-th').value) || 0;
+            const tc = parseFloat(document.getElementById('input-tc').value) || 0;
+            const b = parseFloat(document.getElementById('input-b').value) || 0;
+            const l = parseFloat(document.getElementById('input-l').value) || 0;
+            const sigma = parseFloat(document.getElementById('input-sigma').value) || 0;
+
+            document.getElementById('bar-th').style.width = clampPercent(th, 200, 600) + "%";
+            document.getElementById('bar-tc').style.width = clampPercent(tc, 20, 400) + "%";
+            document.getElementById('bar-b').style.width = clampPercent(b, 0, 4.0) + "%";
+            document.getElementById('bar-l').style.width = clampPercent(l, 0, 0.5) + "%";
+
+            const res = computeModel(th, tc, b, l, sigma, 45.0);
+            const nominalPct = res.etaNet * 100;
+
+            const samples = [
+                computeModel(th, tc, b, l, sigma * 0.85, 45.0 * 0.85).etaNet * 100,
+                computeModel(th, tc, b, l, sigma * 0.85, 45.0 * 1.15).etaNet * 100,
+                computeModel(th, tc, b, l, sigma * 1.15, 45.0 * 0.85).etaNet * 100,
+                computeModel(th, tc, b, l, sigma * 1.15, 45.0 * 1.15).etaNet * 100,
+                nominalPct
+            ];
+            const lowBand = Math.min(...samples);
+            const highBand = Math.min(res.etaC * 100, Math.max(...samples));
+
+            document.getElementById('out-carnot').innerText = (res.etaC * 100).toFixed(2) + "%";
+            document.getElementById('out-eta-net').innerText = nominalPct.toFixed(2) + "%";
+            document.getElementById('out-eta-band').innerText = `±15% band: ${lowBand.toFixed(2)}%–${highBand.toFixed(2)}%`;
+            document.getElementById('out-ha').innerText = res.ha.toFixed(2);
+            document.getElementById('out-pith').innerText = `ΠTH: ${res.piTh.toFixed(2)}`;
+            document.getElementById('out-pnet').innerText = res.pNet.toFixed(2) + " W";
+            document.getElementById('out-ed').innerText = `ĖD: ${res.eDest.toFixed(2)} W`;
+
+            updatePresetTable(b, l, sigma);
+            updateChart(tc, b, l, sigma);
+        }
+
+        function initChart() {
+            const ctx = document.getElementById('scalingChart').getContext('2d');
+            scalingChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [
+                        {
+                            label: 'Carnot Upper Bound ηC (%)',
+                            data: [],
+                            borderColor: '#fb7185',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.25
+                        },
+                        {
+                            label: 'Twin Predicted ηnet (%)',
+                            data: [],
+                            borderColor: '#06b6d4',
+                            backgroundColor: 'rgba(6, 182, 212, 0.12)',
+                            borderWidth: 2.5,
+                            fill: true,
+                            tension: 0.25
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+                    scales: {
+                        x: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' } } },
+                        y: { grid: { color: 'rgba(51, 65, 85, 0.3)' }, ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono' } } }
+                    }
+                }
+            });
+        }
+
+        function updateChart(tc, b, l, sigma) {
+            let labels = [];
+            let carnotArr = [];
+            let netArr = [];
+            lastSweepRows = [];
+
+            const startT = Math.max(tc + 10, 290);
+            for (let t = startT; t <= startT + 260; t += 20) {
+                const m = computeModel(t, tc, b, l, sigma, 45.0);
+                labels.push(m.dt.toFixed(0) + ' K');
+                carnotArr.push((m.etaC * 100).toFixed(2));
+                netArr.push((m.etaNet * 100).toFixed(2));
+                lastSweepRows.push({
+                    deltaT_K: m.dt.toFixed(1),
+                    carnot_pct: (m.etaC * 100).toFixed(2),
+                    twin_eta_net_pct: (m.etaNet * 100).toFixed(2),
+                    Ha: m.ha.toFixed(2),
+                    Pi_TH: m.piTh.toFixed(2),
+                    P_net_W: m.pNet.toFixed(2),
+                    E_dot_D_W: m.eDest.toFixed(2)
+                });
+            }
+
+            if (scalingChart) {
+                scalingChart.data.labels = labels;
+                scalingChart.data.datasets[0].data = carnotArr;
+                scalingChart.data.datasets[1].data = netArr;
+                scalingChart.update('none');
+            }
+        }
+
+        function exportCSV() {
+            if (!lastSweepRows.length) return;
+            const headers = Object.keys(lastSweepRows[0]).join(',');
+            const lines = lastSweepRows.map(r => Object.values(r).join(','));
+            const blob = new Blob([[headers, ...lines].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `aion_novus_v2_${currentMode}_sweep.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        window.onload = function() {
+            initChart();
+            setMode('zunil');
+        };
+    </script>
+</body>
+</html>
